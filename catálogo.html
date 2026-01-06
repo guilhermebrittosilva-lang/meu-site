@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Catálogo de Produtos - EPI</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .catalogo {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 15px;
+    }
+
+    .produto {
+        background: #fff;
+        border-radius: 6px;
+        padding: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,.1);
+        border-left: 5px solid #1f2937;
+    }
+
+    .codigo {
+        font-size: 12px;
+        color: #555;
+    }
+
+    .nome {
+        font-weight: bold;
+        margin: 8px 0;
+    }
+
+    .btn-personalizado {
+  background-color: #c3d2e2;      /* Cor do botão */
+  color: #ffffff;                 /* Cor do texto */
+  padding: 12px 24px;              /* Espaçamento interno */
+  font-size: 16px;                 /* Tamanho do texto */
+  font-weight: bold;
+  border: none;                    /* Remove borda padrão */
+  border-radius: 8px;              /* Cantos arredondados */
+  cursor: pointer;                 /* Mãozinha ao passar o mouse */
+  transition: all 0.3s ease;       /* Animação suave */
+}
+
+/* Efeito ao passar o mouse */
+.btn-personalizado:hover {
+  background-color: #c3d2e2;
+  transform: scale(1.05);
+}
+
+/* Efeito ao clicar */
+.btn-personalizado:active {
+  transform: scale(0.95);
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Menu superior */
+.menu-topo {
+  background-color:#df1313;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 20px;
+  position: fixed;        /* Fica preso no topo */
+  top: 0;
+  width: 96%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 100;
+}
+
+/* Logo */
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Links */
+.menu-topo nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 130px;
+  font-weight: bold;
+  transition: 0.3s;
+  position: relative;
+}
+
+.menu-topo nav a:hover {
+  text-decoration: underline;
+}
+
+/* Espaço para não esconder o conteúdo */
+main {
+  padding-top: 70px;
+}
+
+</style>
+</head>
+
+<body>
+    <script src="js/script.js"></script>
+<header class="menu-topo">
+  <div class="logo">📦 Catálogo HHTEC</div>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="estoque.html">Estoque</a>
+    <a href="inicio.html">Produtos</a>
+      <a href="#" onclick="sair()">Sair</a>
+  </nav>
+</header>
+<h1>Catálogo de Produtos – EPI</h1>
+
+<div class="catalogo" id="catalogo"></div>
+<button class="btn-personalizado" onclick="window.location.href='estoque.html'">
+  Ver Estoque
+</button>
+<button class="btn-personalizado" onclick="window.location.href='produto.html'">
+  Ver Produto
+</button>
+<script>
+const produtos = ["Avental de Raspa",
+"Avental Preto de Pvc",
+"Blusa de Frio com Reflexivo EXG",
+"Blusa de Frio com Reflexivo G",
+"Blusa de Frio com Reflexivo GG",
+"Blusa de Frio com Reflexivo M",
+"Blusa de Frio com Reflexivo P",
+"Bota Cano Longo Bico de PVC/EVA 35",
+"Bota Cano Longo Bico de PVC/EVA 36",
+"Bota Cano Longo Bico de PVC/EVA 37",
+"Bota Cano Longo Bico de PVC/EVA 38",
+"Bota Cano Longo Bico de PVC/EVA 39",
+"Bota Cano Longo Bico de PVC/EVA 40",
+"Bota Cano Longo Bico de PVC/EVA 41",
+"Bota Cano Longo Bico de PVC/EVA 42",
+"Bota Cano Longo Bico de PVC/EVA 43",
+"Bota Cano Longo Bico de PVC/EVA 44",
+"Bota de Segurança Bico PVC 36",
+"Bota de Segurança Bico PVC 37",
+"Bota de Segurança Bico PVC 38",
+"Bota de Segurança Bico PVC 39",
+"Bota de Segurança Bico PVC 40",
+"Bota de Segurança Bico PVC 41",
+"Bota de Segurança Bico PVC 42",
+"Bota de Segurança Bico PVC 43",
+"Bota de Segurança Bico PVC 44",
+"Bota de Segurança Bico PVC 45",
+"Bota de Segurança Galocha 36",
+"Bota de Segurança Galocha 37",
+"Bota de Segurança Galocha 38",
+"Bota de Segurança Galocha 39",
+"Bota de Segurança Galocha 40",
+"Bota de Segurança Galocha 41",
+"Bota de Segurança Galocha 42",
+"Bota de Segurança Galocha 43",
+"Bota de Segurança Galocha 44",
+"Bota de Segurança Galocha 45/46",
+"Botina Marluvas Bico de PVC 37",
+"Botina Marluvas Bico de PVC 38",
+"Botina Marluvas Bico de PVC 39",
+"Botina Marluvas Bico de PVC 40",
+"Botina Marluvas Bico de PVC 41",
+"Botina Marluvas Bico de PVC 42",
+"Botina Marluvas Bico de PVC 43",
+"Botina Marluvas Bico de PVC 44",
+"Calça com Reflexivo EXG",
+"Calça com Reflexivo G",
+"Calça com Reflexivo GG",
+"Calça com Reflexivo M",
+"Calça com Reflexivo P",
+"Calça com Reflexivo Sob Medida",
+"Calça com Reflexivo Manga Longa Sob Medida",
+"Camisa Polo Hhtec EXG",
+"Camisa Polo Hhtec G",
+"Camisa Polo Hhtec GG",
+"Camisa Polo Hhtec M",
+"Camisa Polo Hhtec P",
+"Camisa com Reflexivo Manga Longa EXG",
+"Camisa com Reflexivo Manga Longa G",
+"Camisa com Reflexivo Manga Longa GG",
+"Camisa com Reflexivo Manga Longa M",
+"Camisa com Reflexivo Manga Longa P",
+"Camiseta Social Azul  Marinho Feminina EXG",
+"Camiseta Social Azul  Marinho Feminina G",
+"Camiseta Social Azul  Marinho Feminina GG",
+"Camiseta Social Azul  Marinho Feminina M",
+"Camiseta Social Azul Marinho  Feminina P",
+"Camiseta Social Azul  Marinho Feminina PP",
+"Camiseta Social Azul Marinho  Masculina EXG",
+"Camiseta Social Azul  Marinho Masculina G",
+"Camiseta Social Azul Marinho  Masculina GG",
+"Camiseta Social Azul Marinho  Masculina M",
+"Camiseta Social Azul Marinho  Masculina P",
+"Camiseta Social Branca Feminina EXG",
+"Camiseta Social Branca Feminina G",
+"Camiseta Social Branca Feminina GG",
+"Camiseta Social Branca Feminina M",
+"Camiseta Social Branca Feminina P",
+"Camiseta Social Branca Feminina PP",
+"Camiseta Social Branca Masculina EXG",
+"Camiseta Social Branca Masculina G",
+"Camiseta Social Branca Masculina GG",
+"Camiseta Social Branca Masculina M",
+"Camiseta Social Branca Masculina P",
+"Capa de Chuva EXG",
+"Capa de Chuva G",
+"Capa de Chuva GG",
+"Capa de Chuva M",
+"Capa de Chuva P",
+"Capacete 3M",
+"Capa de Brim com Vento",
+"Cinta Ergonômica EXG",
+"Cinta Ergonômica G",
+"Cinta Ergonômica GG",
+"Cinta Ergonômica M",
+"Cinta Ergonômica P",
+"Cinto de Segura",
+"Colete com Reflexivo",
+"Cone PVC de Proteção",
+"Desinfetante Lysoform galão 5 litros",
+"Filtro Quimico para Mascara",
+"Fita Zebrada",
+"Jaqueta com Reflexivo EXG",
+"Jaqueta com Reflexivo G",
+"Jaqueta com Reflexivo GG",
+"Jaqueta com Reflexivo M",
+"Jaqueta com Reflexivo P",
+"Jaqueta Nylon Preta Adm G",
+"Jaqueta Nylon Preta Adm M",
+"Jaqueta Nylon Preta Adm P",
+"Jaqueta Nylon Preta Adm PP",
+"Jardineira de Saneamento 37",
+"Jardineira de Saneamento 38",
+"Jardineira de Saneamento 39",
+"Jardineira de Saneamento 40",
+"Jardineira de Saneamento 41",
+"Jardineira de Saneamento 42",
+"Jardineira de Saneamento 43",
+"Jardineira de Saneamento 44",
+"Jardineira de Saneamento 45",
+"Joelheira",
+"Jugular",
+"Lente Para Macara  de Solda",
+"Luva Latex EXG",
+"Luva Latex G",
+"Luva Latex GG",
+"Luva Latex M",
+"Luva Latex P",
+"Luva de Manga Longa de Saneamento",
+"Luva De Raspa",
+"Luva De Raspa Manga Longa",
+"Luva Mecânico,quimico, Térmico EXG",
+"Luva Mecânico,quimico, Térmico G",
+"Luva Mecânico,quimico, Térmico GG",
+"Luva Mecânico,quimico, Térmico M",
+"Luva Mecânico,quimico, Térmico P",
+"Luva Para Proteção Contra Agentes Térmico",
+"Luva Para Proteção Orange EXG",
+"Luva Para Proteção Orange G",
+"Luva Para Proteção Orange GG",
+"Luva Para Proteção Orange M",
+"Luva Para Proteção Orange P",
+"Luva Pigmentada",
+"Luva PU EXG",
+"Luva PU G",
+"Luva PU GG",
+"Luva PU M",
+"Luva PU P",
+"Luva Vaqueta",
+"Macacão de Segurança Amarelo G",
+"Macacão de Segurança Amarelo M",
+"Macacão de Segurança Amarelo P",
+"Macacão de Segurança Amarelo EXG",
+"Macacão de Segurança Amarelo GG",
+"Macacão de Segurança Branca G",
+"Macacão de Segurança Branca M",
+"Macacão de Segurança Branca P",
+"Macacão de Segurança Branca EXG",
+"Macacão de Segurança Branca GG",
+"Manga em Raspa",
+"Mascara com Válvula",
+"Máscara de Solda Automática",
+"Máscara Descartavél",
+"Moletom preto M",
+"Óculos de Proteção Amplia Visão",
+"Óculos de Segurança Fume",
+"Óculos de Segurança Incolor",
+"Óculos de Sobrepor Fume",
+"Óculos de Sobrepor Incolor",
+"Perneira",
+"Proteção Para Vergalhão",
+"Protetor Auditivo",
+"Protetor Auricular",
+"Protetor Facial",
+"Protetor solar",
+"Repelente",
+"Respirador Purificados Facial",
+"Sapato EVA 35",
+"Sapato EVA 36",
+"Sapato EVA 37",
+"Sapato EVA 38",
+"Sapato EVA 39",
+"Sapato EVA 40",
+"Sapato EVA 41",
+"Sapato EVA 42",
+"Sapato EVA 43",
+"Sapato Social de Segurança 38",
+"Sapato Social de Segurança 39",
+"Sapato Social de Segurança 40",
+"Sapato Social de Segurança 41",
+"Sapato Social de Segurança 42",
+"Sapato Social de Segurança 43",
+"Sapato Social de Segurança 44",
+"Trava-Queda",
+"Uniforme  Calça NR10 EXG",
+"Uniforme  Calça NR10 G",
+"Uniforme  Calça NR10 GG",
+"Uniforme  Calça NR10 M",
+"Uniforme  Calça NR10 P",
+"Uniforme Camisa NR10 EXG",
+"Uniforme Camisa NR10 G",
+"Uniforme Camisa NR10 GG",
+"Uniforme Camisa NR10 M",
+"Uniforme Camisa NR10 P",
+"Capa de Chuva Nylon Marinho P",
+"Capa de Chuva Nylon Marinho M",
+"Capa de Chuva Nylon Marinho G",
+"Capa de Chuva Nylon Marinho GG",
+"Capa de Chuva Nylon Marinho EXG",
+"Muffler Abafador"];
+
+const catalogo = document.getElementById("catalogo");
+
+produtos.forEach((nome, index) => {
+    catalogo.innerHTML += `
+        <div class="produto">
+            <div class="codigo">COD-${1000 + index}</div>
+            <div class="nome">${nome}</div>
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
